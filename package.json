@@ -1,0 +1,20 @@
+{
+  "name": "playwright-canvas-websocket-automation",
+  "version": "1.0.0",
+  "description": "Playwright automation demo with canvas interaction, WebSocket interception, custom waits, dynamic coordinates, and fault injection.",
+  "main": "src/server/server.js",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "test": "node src/automation/automation.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.44.1"
+  }
+}

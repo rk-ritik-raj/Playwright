@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber-Defense Target Tracking Console</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Import Outfit and Share Tech Mono Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="glow-container"></div>
+  
+  <header>
+    <div class="logo">
+      <span class="pulse"></span>
+      <h1 id="app-title">TACTICAL DEFENSE CONSOLE</h1>
+    </div>
+    <div class="system-time" id="system-time">SYS_TIME: --:--:--</div>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Left Column: Tactical Canvas -->
+    <section class="panel canvas-panel">
+      <div class="panel-header">
+        <span class="icon">⌖</span>
+        <h2>RADAR INTERFACE (CANVAS)</h2>
+        <span class="radar-sweep"></span>
+      </div>
+      <div class="canvas-container">
+        <canvas id="radar-canvas" width="600" height="400"></canvas>
+      </div>
+      <div class="panel-footer">
+        <span>RESOLUTION: 600x400</span>
+        <span id="canvas-status">STATUS: ONLINE</span>
+      </div>
+    </section>
+
+    <!-- Right Column: Control & Diagnostics -->
+    <section class="right-column">
+      
+      <!-- Telemetry Dashboard -->
+      <article class="panel metrics-panel">
+        <div class="panel-header">
+          <span class="icon">📊</span>
+          <h2>TELEMETRY STREAM</h2>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="label">SCORE</span>
+            <span class="value cyan-glow" id="metric-score">000000</span>
+          </div>
+          <div class="metric-card">
+            <span class="label">ACCURACY</span>
+            <span class="value" id="metric-accuracy">0.0%</span>
+          </div>
+          <div class="metric-card">
+            <span class="label">HITS / SHOTS</span>
+            <span class="value" id="metric-hits-shots">0 / 0</span>
+          </div>
+          <div class="metric-card">
+            <span class="label">ACTIVE TARGETS</span>
+            <span class="value" id="metric-targets-count">0</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Network and Fault Injection Panel -->
+      <article class="panel status-panel">
+        <div class="panel-header">
+          <span class="icon">⚡</span>
+          <h2>SYSTEM DIAGNOSTICS</h2>
+        </div>
+        <div class="diagnostics-list">
+          <div class="diag-item">
+            <span>SOCKET CONNECTION:</span>
+            <span class="status-badge state-active" id="conn-state">CONNECTED</span>
+          </div>
+          <div class="diag-item">
+            <span>NETWORK LATENCY:</span>
+            <span class="value-text" id="net-latency">0 ms</span>
+          </div>
+          <div class="diag-item">
+            <span>PACKET LOSS RATE:</span>
+            <span class="value-text" id="net-loss">0%</span>
+          </div>
+          <div class="diag-item">
+            <span>RECONNECT ATTEMPTS:</span>
+            <span class="value-text" id="reconnect-count">0</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fault Injection Monitor / Controls (Displays Active Fault Status) -->
+      <article class="panel fault-panel">
+        <div class="panel-header">
+          <span class="icon">⚠️</span>
+          <h2>FAULT INJECTION MONITOR</h2>
+        </div>
+        <div class="fault-controls">
+          <div class="fault-status-bar">
+            <span>FAULT CONTROL INTERACTION MODE:</span>
+            <span class="badge" id="fault-mode">AUTOMATION DRIVEN</span>
+          </div>
+          <div class="status-grid">
+            <div class="status-box" id="box-latency">
+              <span class="title">INJECTED LATENCY</span>
+              <span class="status-val" id="val-latency">OFF</span>
+            </div>
+            <div class="status-box" id="box-loss">
+              <span class="title">PACKET DROP</span>
+              <span class="status-val" id="val-loss">OFF</span>
+            </div>
+            <div class="status-box" id="box-corrupt">
+              <span class="title">CORRUPT COORDINATES</span>
+              <span class="status-val" id="val-corrupt">OFF</span>
+            </div>
+          </div>
+          <div class="log-container">
+            <div class="log-header">DIAGNOSTIC EVENTS:</div>
+            <div class="log-content" id="events-log">
+              <div class="log-row info">[SYS] System booted. Initializing radar feed...</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <span>PLAYWRIGHT ADVANCED AUTOMATION WORKSPACE</span>
+    <span>v1.0.0</span>
+  </footer>
+
+  <script src="client.js"></script>
+</body>
+</html>
